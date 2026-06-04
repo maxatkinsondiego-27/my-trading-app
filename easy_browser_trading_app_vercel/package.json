@@ -1,0 +1,15 @@
+{
+  "name": "easy-browser-trading-app",
+  "version": "1.0.0",
+  "description": "Simple browser trading dashboard for Vercel + Alpaca paper trading",
+  "scripts": {
+    "dev": "vercel dev",
+    "start": "vercel dev"
+  },
+  "dependencies": {
+    "@vercel/node": "^3.2.0"
+  },
+  "devDependencies": {
+    "vercel": "^35.2.3"
+  }
+}

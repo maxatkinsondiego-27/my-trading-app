@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Easy Trading App</title>
+  <link rel="stylesheet" href="/public/styles.css"/>
+</head>
+<body>
+  <header>
+    <div class="brand"><span>↗</span><strong>EasyTrade</strong></div>
+    <button id="refresh">Refresh Account</button>
+    <div id="status">Paper trading dashboard</div>
+  </header>
+
+  <main>
+    <section class="card hero">
+      <p class="muted">Alpaca Paper Account</p>
+      <h1 id="equity">Connect keys in Vercel</h1>
+      <p><span id="buyingPower" class="green">$0</span> <span class="muted">buying power</span></p>
+      <div class="chart">
+        <svg viewBox="0 0 900 260" preserveAspectRatio="none">
+          <polyline points="0,190 70,185 145,205 220,160 295,175 360,120 435,138 510,94 585,112 650,72 730,90 810,52 900,65"/>
+        </svg>
+      </div>
+    </section>
+
+    <aside class="card trade">
+      <h2>Trade Ticket</h2>
+      <p class="muted">Paper trading first. Real order placement is off until you enable it.</p>
+
+      <div class="toggle">
+        <button id="buy" class="on">Buy</button>
+        <button id="sell">Sell</button>
+      </div>
+
+      <label>Stock Symbol</label>
+      <input id="symbol" value="AAPL"/>
+
+      <label>Order Type</label>
+      <select id="orderType">
+        <option value="market">Market</option>
+        <option value="limit">Limit</option>
+      </select>
+
+      <label>Dollar Amount</label>
+      <input id="notional" type="number" value="25" min="1"/>
+
+      <label>Limit Price, only for limit order</label>
+      <input id="limitPrice" type="number" placeholder="Optional"/>
+
+      <button id="preview" class="primary">Preview Order</button>
+
+      <label>Type CONFIRM</label>
+      <input id="confirmText" placeholder="CONFIRM"/>
+
+      <button id="place" class="danger">Place Paper Order</button>
+      <pre id="previewBox">Preview will show here.</pre>
+    </aside>
+
+    <section class="card">
+      <h2>Live Quote</h2>
+      <div class="inline">
+        <input id="quoteSymbol" value="AAPL"/>
+        <button id="quoteBtn">Get Quote</button>
+      </div>
+      <pre id="quoteBox">Quote will show here.</pre>
+    </section>
+
+    <section class="card">
+      <h2>Positions</h2>
+      <table>
+        <thead><tr><th>Symbol</th><th>Qty</th><th>Market Value</th><th>P/L</th></tr></thead>
+        <tbody id="positions"></tbody>
+      </table>
+    </section>
+
+    <section class="card full">
+      <h2>Recent Orders</h2>
+      <pre id="orders">Orders will show here.</pre>
+    </section>
+  </main>
+
+  <script src="/public/app.js"></script>
+</body>
+</html>
