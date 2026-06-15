@@ -1,0 +1,1 @@
+const { alpaca, send, handleError } = require("./_lib"); module.exports = async function handler(req,res){try{send(res,200,{ok:true,account:await alpaca("/v2/account")});}catch(e){handleError(res,e);}};
